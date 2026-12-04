@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>কোথায় ঘুরতে যাবো? | ট্যুর ভোট</title>
+  <meta name="description" content="আমাদের টিম ট্যুরের জন্য আপনার পছন্দের জায়গায় ভোট দিন।">
+  <meta name="theme-color" content="#0F3B33">
+  <meta property="og:title" content="কোথায় ঘুরতে যাবো? ভোট দিন">
+  <meta property="og:description" content="সিলেট, কক্সবাজার, সুন্দরবন, সেন্ট মার্টিন নাকি বান্দরবান? আপনার পছন্দের জায়গায় ভোট দিন।">
+  <meta property="og:image" content="images/saint-martin.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1 class="hero-title">কোথায় ঘুরতে যাবো?</h1>
+      <p class="hero-lead">ধরুন, আমাদের সবার একসাথে কোথাও ঘুরতে যাওয়ার সুযোগ হলো! তাহলে আপনার পছন্দের জায়গা কোনটি হবে? নিচের পাঁচটি জায়গার একটিতে ভোট দিন।</p>
+      <p class="privacy-note">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 14.5V17.5M13 14.5C13 15.0523 12.5523 15.5 12 15.5C11.4477 15.5 11 15.0523 11 14.5C11 13.9477 11.4477 13.5 12 13.5C12.5523 13.5 13 13.9477 13 14.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M16.5 9V6.5C16.5 4.01472 14.4853 2 12 2C9.51471 2 7.49999 4.01472 7.49999 6.5V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M4.2678 18.8447C4.49268 20.515 5.87612 21.8235 7.55965 21.9009C8.97627 21.966 10.4153 22 12 22C13.5847 22 15.0237 21.966 16.4403 21.9009C18.1239 21.8235 19.5073 20.515 19.7322 18.8447C19.8789 17.7547 20 16.6376 20 15.5C20 14.3624 19.8789 13.2453 19.7322 12.1553C19.5073 10.485 18.1239 9.17649 16.4403 9.09909C15.0237 9.03397 13.5847 9 12 9C10.4153 9 8.97627 9.03397 7.55965 9.09909C5.87612 9.17649 4.49268 10.485 4.2678 12.1553C4.12104 13.2453 3.99999 14.3624 3.99999 15.5C3.99999 16.6376 4.12104 17.7547 4.2678 18.8447Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span>আপনার ভোট গোপন থাকবে। কে কোথায় ভোট দিয়েছেন, তা শুধু আয়োজক দেখতে পারবেন।</span>
+      </p>
+    </header>
+
+    <form class="poll" id="poll" novalidate>
+      <fieldset class="step">
+        <legend class="step-title">
+          <span class="step-num" aria-hidden="true">১</span>
+          <span>আপনার পছন্দের ট্যুর ডেস্টিনেশন কোনটি?</span>
+        </legend>
+
+        <p class="step-hint">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="icon" aria-hidden="true" focusable="false"><path d="M6.98752 6.02772C6.92162 5.10717 7.48861 3.28606 9.04448 2.5246C9.68606 2.13485 11.4471 1.5314 13.1314 2.60667C14.7913 3.66635 14.9033 5.22874 15.0078 6.01736" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M17.165 22.0019C17.1197 20.3659 17.2229 20.2038 17.3425 19.8398C17.4621 19.4759 18.2988 18.1634 18.5948 17.2257C19.5525 14.1918 18.6599 13.5465 17.4698 12.6861C16.1501 11.732 13.7755 11.2582 12.5409 11.3628V6.52393C12.5409 5.7005 11.7516 5.02722 10.9089 5.02722C10.0661 5.02722 9.29135 5.7005 9.29135 6.52393V14.8358L7.57205 13.3449C7.01247 12.7519 6.1132 12.6918 5.49945 13.2312C4.91784 13.7424 4.83296 14.6033 5.30401 15.2135L6.43462 16.6783M9.24414 22.0019V21.1487C9.28171 20.0958 8.49784 19.4088 7.47551 18.0353C7.40185 17.9363 7.33017 17.8407 7.26038 17.7481M7.26038 17.7481C6.95063 17.3373 6.67809 16.9872 6.43462 16.6783M7.26038 17.7481L8.28346 19.0736M7.26038 17.7481L6.43462 16.6783M6.43462 16.6783C5.93475 16.044 5.55741 15.5831 5.23211 15.1251" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>যেখানে যেতে চান, সেই জায়গার ছবিতে চাপুন। মত বদলালে অন্য ছবিতে চাপলেই হবে।</span>
+        </p>
+
+        <div class="dest-grid" id="destGrid">
+          <label class="dest">
+            <input type="radio" name="destination" value="সিলেট">
+            <img src="images/sylhet.jpg" alt="শ্রীমঙ্গলের সবুজ চা-বাগান" width="1100" height="825" loading="eager" decoding="async">
+            <span class="dest-text">
+              <span class="dest-name">সিলেট</span>
+              <span class="dest-desc">চা-বাগান, রাতারগুল আর জাফলংয়ের স্বচ্ছ পানি</span>
+            </span>
+            <span class="dest-pick" aria-hidden="true"><span class="pick-ring"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="pick-off">বেছে নিন</span><span class="pick-on">বেছে নিয়েছেন</span></span>
+          </label>
+
+          <label class="dest">
+            <input type="radio" name="destination" value="কক্সবাজার">
+            <img src="images/coxsbazar.jpg" alt="কক্সবাজারের খোলা সমুদ্রসৈকত" width="1100" height="733" loading="eager" decoding="async">
+            <span class="dest-text">
+              <span class="dest-name">কক্সবাজার</span>
+              <span class="dest-desc">পৃথিবীর দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত</span>
+            </span>
+            <span class="dest-pick" aria-hidden="true"><span class="pick-ring"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="pick-off">বেছে নিন</span><span class="pick-on">বেছে নিয়েছেন</span></span>
+          </label>
+
+          <label class="dest">
+            <input type="radio" name="destination" value="সুন্দরবন">
+            <img src="images/sundarbans.jpg" alt="সুন্দরবনের খালে একটি নৌকা" width="1100" height="733" loading="eager" decoding="async">
+            <span class="dest-text">
+              <span class="dest-name">সুন্দরবন</span>
+              <span class="dest-desc">ম্যানগ্রোভ বন, নৌকাভ্রমণ আর রয়েল বেঙ্গল টাইগার</span>
+            </span>
+            <span class="dest-pick" aria-hidden="true"><span class="pick-ring"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="pick-off">বেছে নিন</span><span class="pick-on">বেছে নিয়েছেন</span></span>
+          </label>
+
+          <label class="dest">
+            <input type="radio" name="destination" value="সেন্ট মার্টিন">
+            <img src="images/saint-martin.jpg" alt="সেন্ট মার্টিনের নীল পানিতে নৌকা" width="1100" height="693" loading="lazy" decoding="async">
+            <span class="dest-text">
+              <span class="dest-name">সেন্ট মার্টিন</span>
+              <span class="dest-desc">নীল পানি আর প্রবালের দ্বীপ</span>
+            </span>
+            <span class="dest-pick" aria-hidden="true"><span class="pick-ring"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="pick-off">বেছে নিন</span><span class="pick-on">বেছে নিয়েছেন</span></span>
+          </label>
+
+          <label class="dest">
+            <input type="radio" name="destination" value="বান্দরবান">
+            <img src="images/bandarban.jpg" alt="কুয়াশায় ঢাকা বান্দরবানের পাহাড়" width="1100" height="733" loading="lazy" decoding="async">
+            <span class="dest-text">
+              <span class="dest-name">বান্দরবান</span>
+              <span class="dest-desc">মেঘ ছোঁয়া পাহাড়, নীলগিরি আর কেওক্রাডং</span>
+            </span>
+            <span class="dest-pick" aria-hidden="true"><span class="pick-ring"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="pick-off">বেছে নিন</span><span class="pick-on">বেছে নিয়েছেন</span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="step step-submit">
+        <h2 class="step-title">
+          <span class="step-num" aria-hidden="true">২</span>
+          <span>আপনার নাম লিখে ভোট দিন</span>
+        </h2>
+
+        <div class="submit-row">
+          <div class="field">
+            <label for="voterName" class="field-label">আপনার নাম</label>
+            <input type="text" id="voterName" name="name" autocomplete="name" maxlength="60" placeholder="পুরো নাম লিখুন" aria-describedby="nameHint formMessage" required>
+            <p class="field-hint" id="nameHint">একজন একবারই ভোট দিতে পারবেন।</p>
+          </div>
+
+          <!-- Spam bots fill this hidden field; people never see it. -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">ওয়েবসাইট</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="submit-side">
+            <p class="picked" id="pickedText" aria-live="polite">এখনো কোনো জায়গা বেছে নেননি</p>
+            <button type="submit" class="btn" id="submitBtn">
+              <svg class="icon spinner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M12 18V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M21 12L18 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M6 12L3 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M18.3635 5.63672L16.2422 7.75804" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M7.75804 16.2422L5.63672 18.3635" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M18.3635 18.3635L16.2422 16.2422" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><path d="M7.75804 7.75804L5.63672 5.63672" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+              <span class="btn-label">ভোট দিন</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="form-message" id="formMessage" role="alert" hidden>
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M12.125 15.75H12M12.25 15.75C12.25 15.8881 12.1381 16 12 16C11.8619 16 11.75 15.8881 11.75 15.75C11.75 15.6119 11.8619 15.5 12 15.5C12.1381 15.5 12.25 15.6119 12.25 15.75Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span id="formMessageText"></span>
+        </p>
+      </div>
+    </form>
+
+    <section class="done" id="done" hidden aria-labelledby="doneTitle" tabindex="-1">
+      <div class="ticket">
+        <div class="ticket-media">
+          <img class="ticket-photo" id="donePhoto" src="images/saint-martin.jpg" alt="" width="1100" height="693">
+          <span class="stamp" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 14L8.5 17.5L19 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>ভোট<br>দেওয়া<br>হয়েছে</span>
+          </span>
+        </div>
+        <div class="ticket-body">
+          <h2 class="ticket-title" id="doneTitle">ভোট জমা হয়েছে</h2>
+          <p class="ticket-text" id="doneText"></p>
+          <dl class="ticket-meta">
+            <div>
+              <dt>নাম</dt>
+              <dd id="doneName"></dd>
+            </div>
+            <div>
+              <dt>আপনার পছন্দ</dt>
+              <dd id="doneDest"></dd>
+            </div>
+          </dl>
+          <p class="ticket-foot">ফলাফল আয়োজক সবাইকে জানিয়ে দেবেন।</p>
+          <button type="button" class="link-btn" id="voteAgain">এই ডিভাইস থেকে অন্য কেউ ভোট দেবেন?</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--
+    Photo credits (Wikimedia Commons, resized for the web):
+    Sylhet: Mar11, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sreemangal_tea_garden_2017-08-20.jpg
+    Cox's Bazar: Tareq Uddin Ahmed, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Cox%27s_Bazar_(45206249491).jpg
+    Sundarbans: Shihabur Rahman, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Save_the_sundarbans_20.jpg
+    Saint Martin: Crysis Rubel, cropped by JamesA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Saint_Martins_Island_with_boats_in_foreground.jpg
+    Bandarban: Faisal Akram, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Goodmorning_Keokaradang_(6830453822).jpg
+  -->
+
+  <script src="script.js"></script>
+</body>
+</html>

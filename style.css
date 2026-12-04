@@ -1,0 +1,738 @@
+/* ট্যুর ভোট — monsoon mist, mangrove ink, marigold for the one thing you pick. */
+
+:root {
+  --mist: #e9efea;
+  --paper: #f8fbf8;
+  --ink: #0f3b33;
+  --ink-soft: #46605a;
+  --river: #2e6b5e;
+  --line: #c5d3cd;
+  --marigold: #f2a922;
+  --marigold-deep: #a86a00;
+  --error: #a1261b;
+  --error-bg: #fbe9e6;
+
+  --font-display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+  --font-body: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+
+  --radius-tile: 18px;
+  --radius-panel: 22px;
+  --radius-control: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+/* ---------- Page ---------- */
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(36px, 7vw, 88px) clamp(18px, 4vw, 40px) clamp(48px, 7vw, 88px);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  margin-bottom: clamp(40px, 6vw, 68px);
+}
+
+.hero-title {
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 122%;
+  font-variation-settings: "wdth" 122;
+  font-size: clamp(2.6rem, 8.4vw, 6.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.hero-lead {
+  max-width: 38rem;
+  margin: 0 0 22px;
+  font-size: clamp(1.0625rem, 1.6vw, 1.2rem);
+  color: var(--ink-soft);
+}
+
+.privacy-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 16px 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 59, 51, 0.07);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.privacy-note .icon {
+  margin-top: 1px;
+  color: var(--river);
+}
+
+/* ---------- Steps ---------- */
+
+.poll {
+  display: grid;
+  gap: clamp(36px, 5vw, 56px);
+}
+
+.step {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.step-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.3;
+}
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-size: 0.85em;
+  line-height: 1;
+  padding-top: 0.1em;
+}
+
+.step-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -6px 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.step-hint .icon {
+  margin-top: 1px;
+  color: var(--river);
+}
+
+/* ---------- Destination tiles ---------- */
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dest-grid > .dest {
+  aspect-ratio: 4 / 5;
+}
+
+.dest-grid > .dest:last-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 700px) {
+  .dest-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dest-grid > .dest {
+    grid-column: span 2;
+    aspect-ratio: 4 / 5;
+  }
+
+  .dest-grid > .dest:nth-child(n + 4) {
+    grid-column: span 3;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 1040px) {
+  .dest-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .dest-grid > .dest,
+  .dest-grid > .dest:nth-child(n) {
+    grid-column: auto;
+    aspect-ratio: 3 / 4.3;
+  }
+}
+
+.dest {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--ink);
+  cursor: pointer;
+  outline: 4px solid transparent;
+  outline-offset: 3px;
+  transition: outline-color 0.2s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dest input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dest img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.3s ease, transform 0.6s ease;
+}
+
+.dest::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 28, 24, 0.86) 0%, rgba(6, 28, 24, 0.4) 42%, rgba(6, 28, 24, 0) 68%);
+  pointer-events: none;
+}
+
+.dest-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  padding: clamp(12px, 1.6vw, 18px);
+  color: #fff;
+}
+
+.dest-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-variation-settings: "wdth" 110;
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.dest-desc {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (min-width: 1040px) {
+  /* Reserve two lines so every name sits at the same height across the row. */
+  .dest-desc {
+    min-height: 2.9em;
+  }
+}
+
+/*
+ * Radio button on every tile: "◯ বেছে নিন" says the photo can be picked,
+ * and it turns into a marigold "✓ বেছে নিয়েছেন" on the chosen one.
+ */
+.dest-pick {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px 0 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background: rgba(6, 28, 24, 0.58);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pick-ring {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.dest-pick svg {
+  display: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.pick-on {
+  display: none;
+}
+
+@media (hover: hover) {
+  .dest:hover img {
+    transform: scale(1.04);
+  }
+
+  .dest:not(.is-picked):hover {
+    outline-color: rgba(46, 107, 94, 0.5);
+  }
+
+  .dest:not(.is-picked):hover .dest-pick {
+    border-color: #fff;
+    background: #fff;
+    color: var(--ink);
+  }
+}
+
+.dest:active {
+  transform: scale(0.98);
+}
+
+/* Keyboard focus gets its own ring outside the selection outline, so both stay visible. */
+.dest:has(input:focus-visible) {
+  box-shadow: 0 0 0 9px var(--mist), 0 0 0 12px var(--river);
+}
+
+.dest.is-picked {
+  outline-color: var(--marigold);
+}
+
+.dest.is-picked .dest-pick {
+  padding-left: 8px;
+  border-color: var(--marigold);
+  background: var(--marigold);
+  color: var(--ink);
+  animation: pick-pop 0.3s ease;
+}
+
+.dest.is-picked .pick-ring,
+.dest.is-picked .pick-off {
+  display: none;
+}
+
+.dest.is-picked .dest-pick svg {
+  display: block;
+}
+
+.dest.is-picked .pick-on {
+  display: inline;
+}
+
+@keyframes pick-pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Soften, don't grey out, the other choices: they must still look clickable. */
+.dest-grid.has-pick > .dest:not(.is-picked) img {
+  filter: saturate(0.6) brightness(0.85);
+}
+
+/* ---------- Name + submit ---------- */
+
+.step-submit {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgba(15, 59, 51, 0.12);
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+}
+
+.submit-row {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 760px) {
+  .submit-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 28px;
+  }
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.field input {
+  width: 100%;
+  height: 56px;
+  padding: 0 18px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-control);
+  background: #fff;
+  font-size: 1.125rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input::placeholder {
+  color: #8a9a95;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--river);
+  box-shadow: 0 0 0 4px rgba(46, 107, 94, 0.18);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-hint {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submit-side {
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 760px) {
+  .submit-side {
+    justify-items: end;
+  }
+}
+
+.picked {
+  margin: 0;
+  min-height: 28px;
+  font-size: 0.95rem;
+  line-height: 28px;
+  color: var(--ink-soft);
+}
+
+.picked strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 56px;
+  padding: 0 36px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+@media (min-width: 760px) {
+  .btn {
+    width: auto;
+    min-width: 200px;
+  }
+}
+
+.btn:hover {
+  background: #155246;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+}
+
+.btn .spinner {
+  display: none;
+}
+
+.btn.is-busy {
+  cursor: progress;
+  background: var(--river);
+}
+
+.btn.is-busy .spinner {
+  display: block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 12px 16px 12px 12px;
+  border-radius: 12px;
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+
+.form-message .icon {
+  margin-top: 1px;
+}
+
+/* ---------- Vote recorded ---------- */
+
+.done:focus {
+  outline: none;
+}
+
+.ticket {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--paper);
+  border: 1px solid rgba(15, 59, 51, 0.12);
+}
+
+@media (min-width: 760px) {
+  .ticket {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.ticket-media {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 760px) {
+  .ticket-media {
+    aspect-ratio: auto;
+    min-height: 340px;
+  }
+}
+
+.ticket-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 116px;
+  height: 116px;
+  border: 3px solid var(--marigold-deep);
+  outline: 2px solid var(--marigold-deep);
+  outline-offset: -9px;
+  border-radius: 50%;
+  background: rgba(248, 251, 248, 0.94);
+  color: var(--marigold-deep);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1.12;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+
+.stamp svg {
+  width: 22px;
+  height: 22px;
+}
+
+.done.is-fresh .stamp {
+  animation: stamp-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.3s both;
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+.ticket-body {
+  position: relative;
+  padding: clamp(24px, 4vw, 44px);
+  border-top: 2px dashed var(--line);
+}
+
+@media (min-width: 760px) {
+  .ticket-body {
+    border-top: 0;
+    border-left: 2px dashed var(--line);
+  }
+}
+
+.ticket-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 116%;
+  font-variation-settings: "wdth" 116;
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  line-height: 1.1;
+}
+
+.ticket-text {
+  margin: 0 0 24px;
+  color: var(--ink-soft);
+}
+
+.ticket-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ticket-meta dt {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.ticket-meta dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.ticket-foot {
+  margin: 0 0 6px;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--river);
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--ink);
+}
+
+.link-btn:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn.is-busy .spinner {
+    animation: none;
+  }
+}
