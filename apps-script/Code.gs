@@ -142,7 +142,7 @@ function cleanName_(value) {
     .normalize('NFC')
     // Invisible and direction-changing characters could disguise a name or scramble the public list.
     // ZWNJ/ZWJ (U+200C/U+200D) stay: Bangla spelling needs them.
-    .replace(/[\u0000-\u001F\u007F-\u009F​‎‏‪-‮⁠-⁩﻿]/g, '')
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B\u200E\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^[=+\-@]+/, '') // a name must never become a spreadsheet formula

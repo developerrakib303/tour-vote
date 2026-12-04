@@ -64,7 +64,7 @@
     if (text.normalize) text = text.normalize('NFC');
     // Same rule as Code.gs: drop invisible / direction-changing characters, keep ZWNJ/ZWJ for Bangla.
     return text
-      .replace(/[\u0000-\u001F\u007F-\u009F​‎‏‪-‮⁠-⁩﻿]/g, '')
+      .replace(/[\u0000-\u001F\u007F-\u009F\u200B\u200E\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
