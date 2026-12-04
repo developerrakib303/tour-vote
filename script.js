@@ -49,7 +49,6 @@
   var doneText = document.getElementById('doneText');
   var doneName = document.getElementById('doneName');
   var doneDest = document.getElementById('doneDest');
-  var voteAgain = document.getElementById('voteAgain');
 
   var votersSection = document.getElementById('voters');
   var votersCount = document.getElementById('votersCount');
@@ -133,19 +132,6 @@
       done.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       done.focus({ preventScroll: true });
     }
-  }
-
-  function resetForAnotherVoter() {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
-    form.reset();
-    updatePicked();
-    hideMessage();
-    done.hidden = true;
-    form.hidden = false;
-    if (votersSupported) renderVoters(shownVoters, '');
-    grid.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    var first = grid.querySelector('input');
-    if (first) first.focus({ preventScroll: true });
   }
 
   function postVote(payload) {
@@ -315,8 +301,6 @@
         setBusy(false);
       });
   });
-
-  voteAgain.addEventListener('click', resetForAnotherVoter);
 
   // Someone who already voted from this browser sees their ticket instead of the form.
   var saved = readSaved();

@@ -697,28 +697,7 @@ input {
 }
 
 .ticket-foot {
-  margin: 0 0 6px;
-}
-
-.link-btn {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--river);
-  font-size: 0.95rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.link-btn:hover {
-  color: var(--ink);
-}
-
-.link-btn:focus-visible {
-  outline: 3px solid var(--marigold);
-  outline-offset: 3px;
-  border-radius: 4px;
+  margin: 0;
 }
 
 /* ---------- Who has voted (names only) ---------- */
