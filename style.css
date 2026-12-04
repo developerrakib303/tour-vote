@@ -784,6 +784,7 @@ input {
 
 .voter-name {
   overflow-wrap: anywhere;
+  unicode-bidi: isolate; /* a name can never reorder the text around it */
 }
 
 .voter.is-me {

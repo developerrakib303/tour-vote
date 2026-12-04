@@ -60,7 +60,13 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function cleanName(value) {
-    return String(value || '').replace(/\s+/g, ' ').trim();
+    var text = String(value || '');
+    if (text.normalize) text = text.normalize('NFC');
+    // Same rule as Code.gs: drop invisible / direction-changing characters, keep ZWNJ/ZWJ for Bangla.
+    return text
+      .replace(/[\u0000-\u001F\u007F-\u009F​‎‏‪-‮⁠-⁩﻿]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function pickedDestination() {
@@ -200,6 +206,7 @@
 
       var label = document.createElement('span');
       label.className = 'voter-name';
+      label.dir = 'auto';
       label.textContent = name;
 
       item.append(avatar, label);
