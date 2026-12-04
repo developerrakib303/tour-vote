@@ -9,6 +9,10 @@
 
   var STORAGE_KEY = 'tour-poll-vote-v1';
   var REQUEST_TIMEOUT_MS = 20000;
+  var VOTERS_REFRESH_MS = 60000;
+
+  // Avatar colours come from the name only, so they say nothing about the vote.
+  var AVATAR_TONES = ['#0F3B33', '#2E6B5E', '#A86A00', '#5B4E8C', '#8C3B4E', '#3D5A80'];
 
   var PHOTOS = {
     'সিলেট': 'images/sylhet.jpg',
@@ -47,7 +51,13 @@
   var doneDest = document.getElementById('doneDest');
   var voteAgain = document.getElementById('voteAgain');
 
+  var votersSection = document.getElementById('voters');
+  var votersCount = document.getElementById('votersCount');
+  var voterList = document.getElementById('voterList');
+  var votersEmpty = document.getElementById('votersEmpty');
+
   var busy = false;
+  var shownVoters = [];
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function cleanName(value) {
@@ -132,6 +142,7 @@
     hideMessage();
     done.hidden = true;
     form.hidden = false;
+    if (votersSupported) renderVoters(shownVoters, '');
     grid.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     var first = grid.querySelector('input');
     if (first) first.focus({ preventScroll: true });
@@ -149,6 +160,98 @@
     })
       .then(function (res) { return res.json(); })
       .finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  /* ---------- Who has voted: names only, never the destination ---------- */
+
+  var votersSupported = false;
+
+  function isConfigured() {
+    return Boolean(SCRIPT_URL) && SCRIPT_URL.indexOf('PASTE_') !== 0;
+  }
+
+  function nameKey(name) {
+    return cleanName(name).toLowerCase();
+  }
+
+  function toBanglaDigits(n) {
+    return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'.charAt(Number(d)); });
+  }
+
+  function firstLetter(name) {
+    if (window.Intl && Intl.Segmenter) {
+      var first = new Intl.Segmenter('bn', { granularity: 'grapheme' }).segment(name)[Symbol.iterator]().next();
+      if (!first.done) return first.value.segment.toUpperCase();
+    }
+    return (Array.from(name)[0] || '?').toUpperCase();
+  }
+
+  function toneFor(key) {
+    var hash = 0;
+    for (var i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+    return AVATAR_TONES[hash % AVATAR_TONES.length];
+  }
+
+  function renderVoters(names, newKey) {
+    shownVoters = names.slice();
+    var saved = readSaved();
+    var meKey = saved ? nameKey(saved.name) : '';
+    var fragment = document.createDocumentFragment();
+
+    // Newest first, so a fresh vote shows up at the start of the list.
+    names.slice().reverse().forEach(function (name) {
+      var key = nameKey(name);
+      var item = document.createElement('li');
+      item.className = 'voter';
+      if (key === meKey) item.classList.add('is-me');
+      if (key === newKey) item.classList.add('is-new');
+
+      var avatar = document.createElement('span');
+      avatar.className = 'voter-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.style.setProperty('--tone', toneFor(key));
+      avatar.textContent = firstLetter(name);
+
+      var label = document.createElement('span');
+      label.className = 'voter-name';
+      label.textContent = name;
+
+      item.append(avatar, label);
+      if (key === meKey) {
+        var me = document.createElement('span');
+        me.className = 'voter-me';
+        me.textContent = '(আপনি)';
+        item.append(me);
+      }
+      fragment.appendChild(item);
+    });
+
+    voterList.replaceChildren(fragment);
+    votersCount.textContent = names.length ? toBanglaDigits(names.length) + ' জন' : '';
+    votersEmpty.hidden = names.length > 0;
+    votersSection.hidden = false;
+  }
+
+  function loadVoters() {
+    if (!isConfigured()) return;
+    fetch(SCRIPT_URL, { method: 'GET', cache: 'no-store' })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        // A backend without the voter list (older Code.gs): keep the section hidden.
+        if (!data || !Array.isArray(data.voters)) return;
+        votersSupported = true;
+        var names = data.voters.map(cleanName).filter(Boolean);
+        if (!votersSection.hidden && JSON.stringify(names) === JSON.stringify(shownVoters)) return;
+        renderVoters(names, '');
+      })
+      .catch(function () { /* keep whatever list is already on screen */ });
+  }
+
+  function addVoterLocally(name) {
+    if (!votersSupported) return;
+    var key = nameKey(name);
+    var exists = shownVoters.some(function (n) { return nameKey(n) === key; });
+    renderVoters(exists ? shownVoters : shownVoters.concat([name]), key);
   }
 
   grid.addEventListener('change', function () {
@@ -181,7 +284,7 @@
       return;
     }
 
-    if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE_') === 0) {
+    if (!isConfigured()) {
       showMessage(MESSAGES.notConfigured);
       return;
     }
@@ -194,6 +297,7 @@
         if (data && data.ok) {
           save(name, destination);
           showDone(name, destination, true);
+          addVoterLocally(name);
           return;
         }
         var code = data && data.error;
@@ -221,4 +325,12 @@
   } else {
     updatePicked();
   }
+
+  loadVoters();
+  setInterval(function () {
+    if (document.visibilityState === 'visible') loadVoters();
+  }, VOTERS_REFRESH_MS);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') loadVoters();
+  });
 })();

@@ -2,9 +2,9 @@
  * ট্যুর ভোট — Google Apps Script backend
  *
  * এই কোড আপনার নিজের Google Sheet-এর ভেতরে চলে (Extensions → Apps Script)।
- * ওয়েবসাইট থেকে আসা ভোট শুধু Sheet-এ লেখা হয়। ভোট পড়ার বা ফলাফল দেখানোর
- * কোনো রাস্তা এখানে নেই, তাই Sheet যার কাছে শেয়ার করা আছে (শুধু আপনি),
- * তিনি ছাড়া কেউ কারো ভোট দেখতে পারবে না।
+ * ওয়েবসাইট থেকে আসা ভোট শুধু Sheet-এ লেখা হয়। ওয়েবসাইট শুধু ভোটারদের
+ * নামের তালিকা পায় (কে কে ভোট দিয়েছেন)। কে কোন জায়গায় ভোট দিয়েছেন, সেই
+ * কলাম কোড কখনো পড়েই না, তাই Sheet-এর মালিক (শুধু আপনি) ছাড়া তা কেউ জানবে না।
  *
  * সেটআপের ধাপ README.md-তে আছে।
  */
@@ -97,9 +97,20 @@ function doPost(e) {
   }
 }
 
-/** URL ব্রাউজারে খুললে শুধু এটুকু দেখায়। কোনো ভোট বা ফলাফল দেখায় না। */
+/**
+ * ওয়েবসাইটের "যাঁরা ভোট দিয়েছেন" তালিকার জন্য শুধু নামগুলো দেয়।
+ * শুধু নামের কলাম (B) পড়া হয়। ডেস্টিনেশনের কলাম (C) এখানে কখনো পড়া হয় না।
+ */
 function doGet() {
-  return reply_({ ok: true, message: 'Tour poll is running. Votes are private.' });
+  var sheet = getVotesSheet_();
+  var lastRow = sheet.getLastRow();
+  var voters = [];
+  if (lastRow > 1) {
+    voters = sheet.getRange(2, 2, lastRow - 1, 1).getValues()
+      .map(function (row) { return String(row[0]).trim(); })
+      .filter(function (name) { return name.length > 0; });
+  }
+  return reply_({ ok: true, total: voters.length, voters: voters });
 }
 
 function getVotesSheet_() {
